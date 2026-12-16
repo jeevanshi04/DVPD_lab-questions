@@ -1,0 +1,118 @@
+1.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("StudentsPerformance.csv")
+
+# Keep required columns
+df = df[['gender', 'math score', 'reading score', 'writing score']]
+
+# Filter students having math score below 40
+filtered = df[df['math score'] < 40]
+
+# Display filtered records
+print(filtered)
+
+# Plot histogram of math scores
+plt.hist(df['math score'], bins=10, edgecolor='black')
+plt.xlabel("Math Score")
+plt.ylabel("Number of Students")
+plt.title("Math Score Distribution")
+plt.show()
+2.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("Mall_Customers.csv")
+
+# Keep relevant columns
+df = df[['Gender', 'Age', 'Annual Income (k$)',
+         'Spending Score (1-100)']]
+
+# Filter customers with spending score above 60
+high_spenders = df[df['Spending Score (1-100)'] > 60]
+
+# Display filtered records
+print(high_spenders)
+
+# Scatter plot
+plt.scatter(df['Annual Income (k$)'],
+            df['Spending Score (1-100)'])
+
+plt.xlabel("Annual Income")
+plt.ylabel("Spending Score")
+plt.title("Annual Income vs Spending Score")
+plt.show()
+
+# Save filtered records
+high_spenders.to_csv("High_Spenders.csv", index=False)
+
+print("File saved successfully!")
+3.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("student-mat.csv", sep=';')
+
+# Keep required columns
+df = df[['sex', 'age', 'Dalc', 'Walc']]
+
+# Filter students with high consumption
+filtered = df[(df['Dalc'] >= 4) | (df['Walc'] >= 4)]
+
+# Display filtered records
+print(filtered)
+
+# Visualise consumption by gender
+filtered.groupby('sex')[['Dalc', 'Walc']].mean().plot(
+    kind='bar'
+)
+
+plt.xlabel("Gender")
+plt.ylabel("Average Consumption Level")
+plt.title("Consumption Levels by Gender")
+plt.show()
+
+# Save filtered records
+filtered.to_csv("Filtered_Students.csv", index=False)
+
+print("File saved successfully!")
+4.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("Delhi_Weather_Data.csv")
+
+# Keep required columns
+df = df[['datetime_utc', '_tempm']]
+
+# Convert timestamp into datetime
+df['datetime_utc'] = pd.to_datetime(df['datetime_utc'])
+
+# Filter extremely hot or cold days
+extreme = df[(df['_tempm'] > 40) | (df['_tempm'] < 5)]
+
+# Display filtered records
+print(extreme)
+
+# Plot temperature trend
+plt.plot(df['datetime_utc'], df['_tempm'], label='Temperature')
+
+# Highlight extreme days
+plt.scatter(extreme['datetime_utc'], extreme['_tempm'],
+            color='red', label='Extreme Days')
+
+plt.xlabel("Date")
+plt.ylabel("Temperature (°C)")
+plt.title("Delhi Temperature Trend")
+plt.legend()
+plt.show()
+
+# Save extreme records
+extreme.to_csv("Extreme_Weather.csv", index=False)
+
+print("File saved successfully!")
