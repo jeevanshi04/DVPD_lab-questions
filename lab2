@@ -1,0 +1,137 @@
+1.
+import pandas as pd
+
+data = [2,1,3,4,2,3,3,1,4,2,5,3,2,4,3,
+        1,2,5,4,3,2,3,4,1,3,2,4,3,2,5]
+
+freq = pd.Series(data).value_counts().sort_index()
+
+print(freq)
+2.
+import pandas as pd
+
+data = [2,1,3,4,2,3,3,1,4,2,5,3,2,4,3,
+        1,2,5,4,3,2,3,4,1,3,2,4,3,2,5]
+
+freq = pd.Series(data).value_counts().sort_index()
+
+relative = freq / len(data)
+
+table = pd.DataFrame({
+    'Frequency': freq,
+    'Relative Frequency': relative
+})
+
+print(table)
+print("Total:", relative.sum())
+3.
+import pandas as pd
+
+marks = [68,79,38,68,35,70,61,47,58,66,
+60,45,61,60,59,45,39,80,59,62,
+49,76,54,60,53,55,62,58,67,55,
+86,56,63,64,67,50,51,78,56,62,
+57,54,69,58,52,42,66,42,56,58]
+
+bins = [30,40,50,60,70,80,90]
+
+freq = pd.cut(marks, bins=bins, right=False).value_counts().sort_index()
+
+table = pd.DataFrame({
+    'Frequency': freq,
+    'Relative Frequency': freq / len(marks)
+})
+
+print(table)
+4.
+import matplotlib.pyplot as plt
+
+plt.hist(marks, bins=bins, edgecolor='black')
+
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.title("Histogram of Students' Marks")
+
+plt.show()
+5.
+import statistics as st
+
+data = [68,79,38,68,35,70,61,47,58,66]
+
+print("Mean:", st.mean(data))
+print("Median:", st.median(data))
+print("Mode:", st.mode(data))
+6.
+data = [68,79,38,68,35,70,61,47,58,66]
+
+print("Minimum:", min(data))
+print("Maximum:", max(data))
+print("Range:", max(data)-min(data))
+
+data[data.index(max(data))] = 100
+
+print("New Range:", max(data)-min(data))
+7.
+import numpy as np
+
+data = [68,79,38,68,35,70,61,47,58,66]
+
+print("Population Variance:", np.var(data))
+print("Sample Variance:", np.var(data, ddof=1))
+
+print("Population SD:", np.std(data))
+print("Sample SD:", np.std(data, ddof=1))
+8.
+import numpy as np
+
+data = np.array([68,79,38,68,35,70,61,47,58,66])
+
+new_data = data + 10
+
+print("New Mean:", np.mean(new_data))
+print("New Variance:", np.var(new_data))
+print("New SD:", np.std(new_data))
+9.
+import numpy as np
+
+data = [68,79,38,68,35,70,61,47,58,66]
+
+print("Q1:", np.percentile(data, 25, method='weibull'))
+print("Q2:", np.percentile(data, 50, method='weibull'))
+print("Q3:", np.percentile(data, 75, method='weibull'))
+10.
+Stem | Leaves
+  3  | 5 8
+  4  | 7
+  5  | 8
+  6  | 1 6 8 8
+  7  | 0 9
+11.
+1, 1, 1, 1,
+2, 2, 2, 2, 2, 2, 2, 2,
+3, 3, 3, 3, 3, 3, 3, 3, 3,
+4, 4, 4, 4, 4, 4,
+5, 5, 5
+data = [2,1,3,4,2,3,3,1,4,2,5,3,2,4,3,
+        1,2,5,4,3,2,3,4,1,3,2,4,3,2,5]
+
+print("Sorted:", sorted(data))
+print("Minimum:", min(data))
+print("Maximum:", max(data))
+12.
+import statistics as st
+
+data = [2,1,3,4,2,3,3,1,4,2,5,3,2,4,3,
+        1,2,5,4,3,2,3,4,1,3,2,4,3,2,5]
+
+print("Mean:", st.mean(data))
+print("Median:", st.median(data))
+print("Mode:", st.mode(data))
+13.
+import numpy as np
+
+data = [2,1,3,4,2,3,3,1,4,2,5,3,2,4,3,
+        1,2,5,4,3,2,3,4,1,3,2,4,3,2,5]
+
+print("Range:", max(data)-min(data))
+print("Standard Deviation:", np.std(data))
