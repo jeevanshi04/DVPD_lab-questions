@@ -1,0 +1,85 @@
+1.
+import pandas as pd
+
+df = pd.read_excel("Coffee_Chain_Sales.csv")
+
+print("Total Rows:", df.shape[0])
+print("Total Columns:", df.shape[1])
+print(df.head())
+2.
+print(df.columns)
+
+print(df.dtypes)
+
+for col in df.columns:
+    print(col, ":", df[col].dtype)
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        print(col, "- Numerical")
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        print(col, "- Date/Time")
+    else:
+        print(col, "- Categorical")
+df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
+3.
+# Count missing values
+print(df.isnull().sum())
+
+# Fill numerical missing values with median
+for col in df.select_dtypes(include=np.number).columns:
+    df[col] = df[col].fillna(df[col].median())
+
+# Fill categorical missing values with mode
+for col in df.select_dtypes(include='object').columns:
+    if df[col].isnull().any():
+        df[col] = df[col].fillna(df[col].mode()[0])
+
+print("Missing values after handling:")
+print(df.isnull().sum())
+4.
+# Check duplicates
+print("Duplicate rows:", df.duplicated().sum())
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Remove extra spaces from text columns
+for col in df.select_dtypes(include='object').columns:
+    df[col] = df[col].str.strip()
+
+# Display unique categorical values
+for col in df.select_dtypes(include='object').columns:
+    print(col, df[col].unique())
+
+print("Final shape:", df.shape)
+5.
+print(df.describe())
+6.
+cols = ['Sales', 'Profit', 'COGS']
+
+for col in cols:
+    print("\n", col)
+    print("Mean:", df[col].mean())
+    print("Median:", df[col].median())
+    print("Mode:", df[col].mode().tolist())
+7.
+cols = ['Sales', 'Profit', 'COGS']
+
+for col in cols:
+    x = df[col].dropna()
+
+    Q1 = x.quantile(0.25)
+    Q2 = x.quantile(0.50)
+    Q3 = x.quantile(0.75)
+
+    print("\n", col)
+    print("Minimum:", x.min())
+    print("Maximum:", x.max())
+    print("Range:", x.max() - x.min())
+    print("Variance:", x.var())
+    print("Standard Deviation:", x.std())
+    print("Q1:", Q1)
+    print("Q2:", Q2)
+    print("Q3:", Q3)
+    print("IQR:", Q3 - Q1)
+    print("CV:", (x.std() / x.mean()) * 100)
