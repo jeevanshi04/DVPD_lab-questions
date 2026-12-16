@@ -1,0 +1,94 @@
+1.
+import pandas as pd
+
+df = pd.read_csv("StudentsPerformance.csv")
+
+print("Total Rows:", df.shape[0])
+print("Total Columns:", df.shape[1])
+print(df.head())
+2.
+print(df.columns)
+print(df.dtypes)
+3.
+# Check missing values
+print(df.isnull().sum())
+
+# Fill numerical missing values with median
+for col in df.select_dtypes(include=np.number).columns:
+    df[col] = df[col].fillna(df[col].median())
+
+# Fill categorical missing values with mode
+for col in df.select_dtypes(include='object').columns:
+    if df[col].isnull().any():
+        df[col] = df[col].fillna(df[col].mode()[0])
+
+# Check again
+print(df.isnull().sum())
+4.
+# Check duplicates
+print("Duplicates:", df.duplicated().sum())
+
+# Remove duplicates
+df = df.drop_duplicates()
+
+# Remove extra spaces
+for col in df.select_dtypes(include='object').columns:
+    df[col] = df[col].str.strip()
+
+# Check unique values
+for col in df.select_dtypes(include='object').columns:
+    print(col, df[col].unique())
+
+print("Final Shape:", df.shape)
+5.
+scores = ['math score', 'reading score', 'writing score']
+
+print(df[scores].describe())
+6.
+scores = ['math score', 'reading score', 'writing score']
+
+for col in scores:
+    print("\n", col)
+    print("Mean:", df[col].mean())
+    print("Median:", df[col].median())
+    print("Mode:", df[col].mode().tolist())
+7.
+scores = ['math score', 'reading score', 'writing score']
+
+for col in scores:
+    x = df[col]
+
+    Q1 = x.quantile(0.25)
+    Q2 = x.quantile(0.50)
+    Q3 = x.quantile(0.75)
+
+    print("\n", col)
+
+    print("Minimum:", x.min())
+    print("Maximum:", x.max())
+    print("Range:", x.max() - x.min())
+
+    print("Variance:", x.var())
+    print("Standard Deviation:", x.std())
+
+    print("Q1:", Q1)
+    print("Q2:", Q2)
+    print("Q3:", Q3)
+
+    print("IQR:", Q3 - Q1)
+
+    print("CV:", (x.std() / x.mean()) * 100)
+8.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("StudentsPerformance.csv")
+
+scores = ['math score', 'reading score', 'writing score']
+
+for col in scores:
+    plt.hist(df[col], bins=10, edgecolor='black')
+    plt.xlabel("Marks")
+    plt.ylabel("Frequency")
+    plt.title("Distribution of " + col)
+    plt.show()
